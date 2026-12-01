@@ -53,6 +53,8 @@ export default function Index() {
   const enabled = useMemo(() => activeMeals(meals), [meals])
   const shopCount = useMemo(() => new Set(meals.map((item) => (item.area ?? '') + '/' + item.shop)).size, [meals])
   const segment = enabled.length ? 360 / enabled.length : 360
+  // Neighboring label centers move closer as more dishes share the wheel.
+  const weappLabelMaxWidth = Math.min(20, 190 / Math.max(1, enabled.length)) + '%'
   const wheelGradient = useMemo(() => {
     if (enabled.length === 0) return 'none'
     const stops = enabled.map((_, index) =>
@@ -245,7 +247,7 @@ export default function Index() {
               <View className='small-chip'><Text>公平随机</Text></View>
             </View>
 
-            <View className='wheel-wrap'>
+            <View className={IS_WEAPP && enabled.length > 10 ? 'wheel-wrap wheel-wrap-dense' : 'wheel-wrap'}>
               <View className='wheel-glow' />
               <View className='wheel-pointer'><View className='pointer-triangle' /></View>
               <View className='wheel-rim'>
@@ -266,6 +268,7 @@ export default function Index() {
                         style={{
                           left: (50 + 34 * Math.cos(radians)) + '%',
                           top: (50 + 34 * Math.sin(radians)) + '%',
+                          ...(IS_WEAPP && { maxWidth: weappLabelMaxWidth }),
                         }}
                       >
                         <Text>{item.dish}</Text>

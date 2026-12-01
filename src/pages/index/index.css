@@ -547,13 +547,28 @@
 .weapp-shell .hero-title { font-size: 29px; }
 .weapp-shell .dashboard, .weapp-shell .add-form { display: block; }
 .weapp-shell .wheel-card { min-height: 0; padding: 16px; }
-.weapp-shell .wheel-wrap { width: 248px; height: 248px; max-width: 100%; margin: 10px auto 7px; }
+/* Set both sides explicitly for the Mini Program view layer. */
+.weapp-shell .wheel-wrap {
+  width: 352px;
+  height: 352px;
+  max-width: calc(100vw - 60px);
+  max-height: calc(100vw - 60px);
+  margin: 10px auto 7px;
+}
 .weapp-shell .wheel-disc, .weapp-shell .winner-overlay { top: 0; right: 0; bottom: 0; left: 0; }
-.weapp-shell .wheel-label text, .weapp-shell .winner-dish, .weapp-shell .winner-shop, .weapp-shell .winner-note, .weapp-shell .result-title { word-break: break-word; }
+.weapp-shell .wheel-label text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-all;
+  text-wrap: balance;
+}
+.weapp-shell .winner-dish, .weapp-shell .winner-shop, .weapp-shell .winner-note, .weapp-shell .result-title { word-break: break-word; }
 .weapp-shell .primary-button { width: 100%; max-width: 320px; }
 .weapp-shell .mode-toggle { width: auto; }
 .weapp-shell .sidebar { margin-top: 14px; }
-.weapp-shell .meal-input { margin-bottom: 10px; height: 44px; font-size: 14px; }
+.weapp-shell .meal-input { box-sizing: border-box; margin-bottom: 10px; height: 44px; font-size: 14px; }
 .weapp-shell .meal-list { max-height: none; overflow: visible; }
 .weapp-shell .meal-row { display: flex; }
 .weapp-shell .meal-details { flex: 1; min-height: 44px; justify-content: center; }
@@ -562,6 +577,14 @@
 .weapp-shell .winner-overlay { padding-bottom: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .weapp-shell .winner-dialog { width: 100%; max-width: 440px; overscroll-behavior: contain; }
 .weapp-shell .winner-star { animation-iteration-count: 2; }
-@media (max-height: 720px) {
-  .weapp-shell .wheel-wrap { width: 208px; height: 208px; }
+@media (max-height: 622px) {
+  .weapp-shell .wheel-wrap {
+    width: calc(100vh - 270px);
+    height: calc(100vh - 270px);
+    min-width: 180px;
+    min-height: 180px;
+  }
+}
+@media (max-width: 360px), (max-height: 560px) {
+  .weapp-shell .wheel-wrap-dense .wheel-label text { -webkit-line-clamp: 1; }
 }
