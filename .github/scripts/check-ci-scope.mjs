@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { scopeForPaths, scopeForRevision } from './ci-scope.mjs'
 
 test('only allowlisted documentation can skip full CI', () => {
-  assert.equal(scopeForPaths(['README.md', 'docs/architecture.md']), 'docs')
+  assert.equal(scopeForPaths(['README.md', 'README.en.md']), 'docs')
   for (const path of [
     'src/pages/index/index.css',
     'src/domain/menu.ts',

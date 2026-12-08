@@ -1,7 +1,7 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
-const documentation = new Set(['README.md', 'README.en.md', 'docs/architecture.md'])
+const documentation = new Set(['README.md', 'README.en.md'])
 const revision = /^[0-9a-f]{40}$/
 
 export function scopeForPaths(paths) {
