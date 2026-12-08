@@ -31,6 +31,8 @@ const server = createServer(async (req, res) => {
 async function assertLayout(page, width, engine) {
   await page.setViewportSize({ width, height: 900 })
   await page.locator('.meal-row').first().waitFor()
+  assert.equal(await page.locator('.wheel-label').first().evaluate((label) => label.style.maxWidth), '')
+  assert.equal(await page.locator('.wheel-wrap-dense').count(), 0)
   const layout = await page.evaluate(() => {
     const box = (selector) => {
       const element = document.querySelector(selector)
