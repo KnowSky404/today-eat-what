@@ -15,7 +15,7 @@
     "preview:weapp": "bun --env-file=.env --env-file=.env.local run node tools/weapp/release.mjs preview",
     "upload:weapp": "bun --env-file=.env --env-file=.env.local run node tools/weapp/release.mjs upload",
     "smoke:weapp": "bun --env-file=.env --env-file=.env.local run node scripts/smoke-weapp.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/check-platform-boundaries.mjs && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "bun run typecheck && bun run test && bun run build:h5 && bun run build:weapp",
