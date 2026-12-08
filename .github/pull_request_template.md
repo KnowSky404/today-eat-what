@@ -7,7 +7,7 @@
 ## Verification and review
 
 - Head / integration SHA, applicable commands or CI links, and results:
-- Review cycle, blocking findings, and disposition or deferrals:
+- Independent review source or equivalent, reviewed HEAD, coverage, findings, and disposition or deferrals:
 
 ## Candidate and release
 
