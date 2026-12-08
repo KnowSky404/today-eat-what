@@ -13,6 +13,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascr
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    // Browsers can request a default favicon independently of the application.
+    if (pathname === '/favicon.ico') { res.writeHead(204).end(); return }
     if (!pathname.startsWith(base)) { res.writeHead(404).end(); return }
     const relative = pathname.slice(base.length)
     const target = resolve(root, relative || 'index.html')
