@@ -137,6 +137,8 @@ stored = JSON.stringify({
 })
 await openPage()
 assert.equal(elements('meal-row').length, 1)
+assert.equal(elements('wheel-wrap-dense').length, 0)
+assert.match(elements('wheel-label')[0].st, /max-width:\s*20(?:%;|%$)/)
 tap('meal-details')
 await waitFor(() => text('form-message').includes('正在编辑'), 'edit existing meal')
 dispatch('meal-input', 'input', { value: '修改后的备注' }, 3)
